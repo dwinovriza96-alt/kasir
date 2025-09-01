@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";      // Host database
-$user = "root";           // Username database
-$pass = "";               // Password database
-$dbname = "kasir_app";    // Nama database
+$host = "localhost";
+$user = "root";
+$pass = "";
+$dbname = "kasir_app";
 
 $koneksi = mysqli_connect($host, $user, $pass, $dbname);
 
