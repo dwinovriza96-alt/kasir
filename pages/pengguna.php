@@ -1,4 +1,6 @@
 <?php
+include_once '../config/database.php';
+
 $current_page = 'pengguna';
 $page_title = 'Data Pengguna';
 include_once '../includes/header.php';
@@ -77,8 +79,8 @@ $query = mysqli_query($koneksi, "SELECT * FROM pengguna WHERE status = 'aktif' O
                                         <i class="fas fa-edit"></i>
                                     </button>
                                     <?php if ($data['id'] != $_SESSION['user_id']): ?>
-                                    <a href="../actions/pengguna_actions.php?hapus_pengguna=true&id=<?php echo $data['id']; ?>" 
-                                       class="btn btn-sm btn-danger" 
+                                    <a href="../actions/pengguna_action.php?hapus_pengguna=true&id=<?php echo $data['id']; ?>"
+                                       class="btn btn-sm btn-danger"
                                        onclick="return confirm('Yakin ingin menghapus pengguna ini?')">
                                         <i class="fas fa-trash"></i>
                                     </a>
@@ -103,7 +105,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM pengguna WHERE status = 'aktif' O
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="../actions/pengguna_actions.php" method="POST">
+            <form action="../actions/pengguna_action.php" method="POST">
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="username">Username</label>
@@ -144,7 +146,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM pengguna WHERE status = 'aktif' O
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="../actions/pengguna_actions.php" method="POST">
+            <form action="../actions/pengguna_action.php" method="POST">
                 <div class="modal-body">
                     <input type="hidden" id="edit_id" name="id">
                     <div class="form-group">
@@ -204,4 +206,3 @@ $(document).ready(function() {
         $('#editPenggunaModal').modal('show');
     });
 });
-</script>

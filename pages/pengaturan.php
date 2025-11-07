@@ -1,4 +1,6 @@
 <?php
+include_once '../config/database.php';
+
 $current_page = 'pengaturan';
 $page_title = 'Pengaturan Aplikasi';
 include_once '../includes/header.php';
@@ -38,14 +40,14 @@ $pengaturan = mysqli_fetch_assoc($query);
             <h6 class="m-0 font-weight-bold text-primary">Pengaturan Umum</h6>
         </div>
         <div class="card-body">
-            <form action="../actions/pengaturan_actions.php" method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="logo_lama" value="<?php echo $pengaturan['logo_aplikasi']; ?>">
+            <form action="../actions/pengaturan_action.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="logo_lama" value="<?php echo htmlspecialchars($pengaturan['logo_aplikasi']); ?>">
                 
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="nama_aplikasi">Nama Aplikasi</label>
-                            <input type="text" class="form-control" id="nama_aplikasi" name="nama_aplikasi" value="<?php echo $pengaturan['nama_aplikasi']; ?>" required>
+                            <input type="text" class="form-control" id="nama_aplikasi" name="nama_aplikasi" value="<?php echo htmlspecialchars($pengaturan['nama_aplikasi']); ?>" required>
                         </div>
                         <div class="form-group">
                             <label for="logo_aplikasi">Logo Aplikasi</label>
@@ -57,25 +59,25 @@ $pengaturan = mysqli_fetch_assoc($query);
                         </div>
                         <div class="form-group">
                             <label>Logo Saat Ini</label><br>
-                            <img src="../assets/images/<?php echo $pengaturan['logo_aplikasi']; ?>" alt="Logo Aplikasi" width="100" class="img-thumbnail">
+                            <img src="../assets/images/<?php echo htmlspecialchars($pengaturan['logo_aplikasi']); ?>" alt="Logo Aplikasi" width="100" class="img-thumbnail">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="nama_bisnis">Nama Bisnis</label>
-                            <input type="text" class="form-control" id="nama_bisnis" name="nama_bisnis" value="<?php echo $pengaturan['nama_bisnis']; ?>" required>
+                            <input type="text" class="form-control" id="nama_bisnis" name="nama_bisnis" value="<?php echo htmlspecialchars($pengaturan['nama_bisnis']); ?>" required>
                         </div>
                         <div class="form-group">
                             <label for="alamat_bisnis">Alamat Bisnis</label>
-                            <textarea class="form-control" id="alamat_bisnis" name="alamat_bisnis" rows="3"><?php echo $pengaturan['alamat_bisnis']; ?></textarea>
+                            <textarea class="form-control" id="alamat_bisnis" name="alamat_bisnis" rows="3"><?php echo htmlspecialchars($pengaturan['alamat_bisnis']); ?></textarea>
                         </div>
                         <div class="form-group">
                             <label for="telepon_bisnis">Telepon Bisnis</label>
-                            <input type="text" class="form-control" id="telepon_bisnis" name="telepon_bisnis" value="<?php echo $pengaturan['telepon_bisnis']; ?>">
+                            <input type="text" class="form-control" id="telepon_bisnis" name="telepon_bisnis" value="<?php echo htmlspecialchars($pengaturan['telepon_bisnis']); ?>">
                         </div>
                         <div class="form-group">
                             <label for="footer_text">Footer Text</label>
-                            <input type="text" class="form-control" id="footer_text" name="footer_text" value="<?php echo $pengaturan['footer_text']; ?>">
+                            <input type="text" class="form-control" id="footer_text" name="footer_text" value="<?php echo htmlspecialchars($pengaturan['footer_text']); ?>">
                         </div>
                     </div>
                 </div>
@@ -91,8 +93,11 @@ $pengaturan = mysqli_fetch_assoc($query);
 <script>
 // Menampilkan nama file yang dipilih di input file
 document.querySelector('.custom-file-input').addEventListener('change', function(e) {
-    var fileName = document.getElementById("logo_aplikasi").files[0].name;
-    var nextSibling = e.target.nextElementSibling;
-    nextSibling.innerText = fileName;
+    var fileInput = document.getElementById("logo_aplikasi");
+    if (fileInput.files.length > 0) {
+        var fileName = fileInput.files[0].name;
+        var nextSibling = e.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+    }
 });
 </script>

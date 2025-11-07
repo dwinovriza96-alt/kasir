@@ -1,0 +1,199 @@
+:root {
+    --sidebar-width: 200px;
+    --sidebar-collapsed-width: 64px;
+    --sidebar-bg: #2c3e50;
+    --sidebar-hover: #34495e;
+    --sidebar-active: #3498db;
+    --sidebar-text: #ecf0f1;
+    --sidebar-text-muted: #bdc3c7;
+    --sidebar-border: rgba(255, 255, 255, 0.1);
+    --transition: all 0.2s ease;
+}
+
+/* Base sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.06);
+    transition: width 0.22s ease, transform 0.22s ease;
+}
+
+/* Collapsed state on desktop: narrow sidebar, hide labels */
+body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .sidebar .nav-text,
+body.sidebar-collapsed .sidebar .nav-section-title,
+body.sidebar-collapsed .sidebar .sidebar-subtitle {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar .nav-icon {
+    margin-right: 0;
+    width: 100%;
+    text-align: center;
+}
+
+body.sidebar-collapsed .sidebar .sidebar-header {
+    padding: 12px 8px;
+}
+
+/* Keep header/topbar alignment when collapsed (navitop.php adjusts too) */
+body.sidebar-collapsed ~ .container-fluid,
+body.sidebar-collapsed .container-fluid {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Hover-expand: temporarily show labels when hovering collapsed sidebar */
+.sidebar:hover {
+    width: var(--sidebar-width);
+}
+body.sidebar-collapsed .sidebar:hover .nav-text,
+body.sidebar-collapsed .sidebar:hover .nav-section-title,
+body.sidebar-collapsed .sidebar:hover .sidebar-subtitle {
+    display: inline;
+}
+body.sidebar-collapsed .sidebar:hover .nav-icon {
+    margin-right: 12px;
+    text-align: left;
+}
+
+/* Existing visual styles (kept) */
+.sidebar-header {
+    padding: 24px 20px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--sidebar-border);
+    background: linear-gradient(135deg, var(--sidebar-bg) 0%, #34495e 100%);
+}
+
+.sidebar-title {
+    font-size: 1.0rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: var(--sidebar-text);
+    letter-spacing: -0.025em;
+}
+
+.sidebar-subtitle {
+    font-size: 0.75rem;
+    color: var(--sidebar-text-muted);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.sidebar-nav {
+    padding: 12px 0;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-section {
+    margin: 12px 0 6px 0;
+}
+
+.nav-section-title {
+    display: block;
+    padding: 8px 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--sidebar-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+    position: relative;
+}
+
+.nav-link:hover {
+    background-color: var(--sidebar-hover);
+    color: var(--sidebar-text);
+    border-left-color: var(--sidebar-active);
+    text-decoration: none;
+}
+
+.nav-link.active {
+    background-color: var(--sidebar-active);
+    color: white;
+    border-left-color: white;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.nav-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    text-align: center;
+    font-size: 0.95rem;
+    opacity: 0.95;
+}
+
+.nav-text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    flex: 1;
+}
+
+/* Scrollbar Styling */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+}
+
+/* Responsive: mobile overlays sidebar, keep toggle open/close behavior */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-width);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* When mobile, don't use collapsed layout */
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-width);
+    }
+
+    body.sidebar-collapsed ~ .container-fluid,
+    body.sidebar-collapsed .container-fluid {
+        margin-left: 0;
+    }
+}

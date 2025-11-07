@@ -1,4 +1,6 @@
 <?php
+include_once '../config/database.php';
+
 $current_page = 'transaksi';
 $page_title = 'Data Transaksi';
 include_once '../includes/header.php';
@@ -94,5 +96,3 @@ $query = mysqli_query($koneksi, "SELECT t.*, p.nama_pelanggan, u.nama_lengkap as
         </div>
     </div>
 </div>
-
-<?php include_once '../includes/footer.php'; ?>     

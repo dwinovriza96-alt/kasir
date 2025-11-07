@@ -1,4 +1,6 @@
 <?php
+include_once '../config/database.php';
+
 $current_page = 'satuan';
 $page_title = 'Data Satuan';
 include_once '../includes/header.php';
@@ -63,8 +65,8 @@ $query = mysqli_query($koneksi, "SELECT * FROM satuan WHERE status = 'aktif' ORD
                                             data-nama="<?php echo $data['nama_satuan']; ?>">
                                         <i class="fas fa-edit"></i>
                                     </button>
-                                    <a href="../actions/satuan_actions.php?hapus_satuan=true&id=<?php echo $data['id']; ?>" 
-                                       class="btn btn-sm btn-danger" 
+                                    <a href="../actions/satuan_action.php?hapus_satuan=true&id=<?php echo $data['id']; ?>"
+                                       class="btn btn-sm btn-danger"
                                        onclick="return confirm('Yakin ingin menghapus satuan ini?')">
                                         <i class="fas fa-trash"></i>
                                     </a>
@@ -88,7 +90,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM satuan WHERE status = 'aktif' ORD
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="../actions/satuan_actions.php" method="POST">
+            <form action="../actions/satuan_action.php" method="POST">
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="nama_satuan">Nama Satuan</label>
@@ -114,7 +116,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM satuan WHERE status = 'aktif' ORD
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="../actions/satuan_actions.php" method="POST">
+            <form action="../actions/satuan_action.php" method="POST">
                 <div class="modal-body">
                     <input type="hidden" id="edit_id" name="id">
                     <div class="form-group">
@@ -146,4 +148,3 @@ $(document).ready(function() {
         $('#editSatuanModal').modal('show');
     });
 });
-</script>
